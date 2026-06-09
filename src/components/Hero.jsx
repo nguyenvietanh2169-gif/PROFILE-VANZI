@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Music, Grid } from 'lucide-react';
+import { Music, Grid } from 'lucide-react';
 
 export default function Hero() {
   return (
@@ -80,11 +80,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Smooth scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-gray-500 hover:text-neon-cyan transition-colors cursor-pointer select-none">
-        <span className="text-[9px] uppercase tracking-[0.25em] font-semibold">Explore</span>
-        <ChevronDown size={14} className="animate-bounce" />
-      </div>
     </section>
   );
 }

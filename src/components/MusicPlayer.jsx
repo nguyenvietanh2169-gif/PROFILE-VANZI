@@ -11,6 +11,13 @@ const TRACKS = [
     cover: '/images/performance-close.jpg'
   },
   {
+    id: 9,
+    title: 'À THÌ RA LÀ VANZII',
+    duration: '0:00',
+    src: '/audio/a-thi-ra-la-vanzii.mp3',
+    cover: '/images/club-stage.jpg'
+  },
+  {
     id: 2,
     title: 'ƯỚC GÌ',
     duration: '0:00',
@@ -60,15 +67,8 @@ const TRACKS = [
     cover: '/images/hero-portrait.jpg'
   },
   {
-    id: 9,
-    title: 'À THÌ RA LÀ VANZII',
-    duration: '0:00',
-    src: '/audio/a-thi-ra-la-vanzii.mp3',
-    cover: '/images/club-stage.jpg'
-  },
-  {
     id: 10,
-    title: 'WHAT IS MAKE YOU BEAUTIFUL',
+    title: 'WHAT MAKE YOU BEAUTIFUL',
     duration: '0:00',
     src: '/audio/what-makes-you-beautiful.mp3',
     cover: '/images/balenciaga-blue.jpg'
