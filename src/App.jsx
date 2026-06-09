@@ -6,6 +6,8 @@ import VideoSection from './components/VideoSection';
 import MusicPlayer from './components/MusicPlayer';
 import TourDates from './components/TourDates';
 import Gallery from './components/Gallery';
+import { Mail, Phone } from 'lucide-react';
+import { FacebookIcon } from './components/icons';
 
 export default function App() {
   
@@ -48,33 +50,84 @@ export default function App() {
       </main>
 
       {/* Site Footer */}
-      <footer className="relative py-12 w-full bg-[#080808] border-t border-white/5 overflow-hidden">
+      <footer className="relative py-16 w-full bg-[#080808] border-t border-white/5 overflow-hidden">
         {/* Glow blur background */}
-        <div className="absolute bottom-0 left-[50%] -translate-x-1/2 w-[300px] h-[300px] rounded-full bg-neon-cyan/5 blur-[80px] pointer-events-none" />
+        <div className="absolute bottom-0 left-[50%] -translate-x-1/2 w-[350px] h-[350px] rounded-full bg-neon-cyan/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 flex flex-col gap-10">
           
-          {/* Logo & Copyright */}
-          <div className="flex flex-col items-center md:items-start gap-1">
-            <div className="flex items-center gap-2">
-              <span className="font-display font-black text-lg tracking-wider text-white">
-                VANZI
-              </span>
-              <span className="w-1 h-1 rounded-full bg-neon-orange"></span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start pb-8 border-b border-white/5">
+            {/* Column 1: Logo & Tagline */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="font-display font-black text-xl tracking-wider text-white">
+                  VANZI
+                </span>
+                <span className="w-1 h-1 rounded-full bg-neon-orange"></span>
+              </div>
+              <p className="text-xs text-gray-400 font-light leading-relaxed max-w-[280px]">
+                Khám phá toàn bộ quang phổ của âm nhạc điện tử | Rực rỡ, giàu cảm xúc và không ngừng biến đổi.
+              </p>
             </div>
-            <p className="text-[10px] text-gray-500 font-mono tracking-wider">
-              © {new Date().getFullYear()} VANZI. ALL RIGHTS RESERVED.
-            </p>
+
+            {/* Column 2: Contact Info */}
+            <div className="flex flex-col gap-3">
+              <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold font-mono">
+                Contact / Liên hệ
+              </span>
+              <div className="flex flex-col gap-2.5 text-xs text-gray-400">
+                <a href="mailto:nguyenvietanh2169@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors duration-300">
+                  <Mail size={14} className="text-neon-cyan" />
+                  <span>nguyenvietanh2169@gmail.com</span>
+                </a>
+                <a href="tel:+84329123321" className="flex items-center gap-2 hover:text-white transition-colors duration-300">
+                  <Phone size={14} className="text-neon-orange" />
+                  <span>+84 329 123 321</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Column 3: Social Links */}
+            <div className="flex flex-col gap-3">
+              <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold font-mono">
+                Socials / Mạng xã hội
+              </span>
+              <div className="flex flex-col gap-2.5 text-xs text-gray-400">
+                <a 
+                  href="https://www.facebook.com/viet.anh.nguyen.291622/?locale=vi_VN" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 hover:text-white transition-colors duration-300"
+                >
+                  <FacebookIcon size={14} className="text-neon-cyan" />
+                  <span>Facebook (Cá nhân)</span>
+                </a>
+                <a 
+                  href="https://www.facebook.com/xDJ.VANZ?locale=vi_VN" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 hover:text-white transition-colors duration-300"
+                >
+                  <FacebookIcon size={14} className="text-neon-orange" />
+                  <span>Facebook (Artist Page)</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Quick Info & Credits */}
-          <div className="flex flex-col items-center md:items-end gap-1">
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">
-              Designed & Developed for DJ VANZI
+          {/* Bottom section */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-[10px] text-gray-600 font-mono tracking-wider">
+              © {new Date().getFullYear()} VANZI. ALL RIGHTS RESERVED.
             </p>
-            <p className="text-[9px] text-gray-600 font-light">
-              Tech House & Melodic Techno Artist Portal
-            </p>
+            <div className="flex flex-col items-center md:items-end gap-1">
+              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">
+                Designed & Developed for DJ VANZI
+              </p>
+              <p className="text-[9px] text-gray-600 font-light">
+                Tech House & Melodic Techno Artist Portal
+              </p>
+            </div>
           </div>
 
         </div>

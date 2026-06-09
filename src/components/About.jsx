@@ -134,6 +134,18 @@ export default function About() {
             <p>
               Âm nhạc của VANZI là một thế giới đa sắc màu, không bị bó buộc trong bất kỳ giới hạn nào. Ở đó, người nghe có thể tìm thấy những giai điệu tươi sáng, ngập tràn năng lượng tích cực thúc đẩy đám đông, những khoảng lặng nhẹ nhàng, bay bổng đầy cảm xúc, hay cả những gam màu tối huyền bí, "ngầu" và gai góc đậm chất Techno. Sự biến hóa linh hoạt này giúp VANZI luôn mang tới những trải nghiệm âm nhạc độc bản và khó quên.
             </p>
+
+            {/* Personal Info Grid */}
+            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+              <div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest block mb-0.5 font-mono">Tên thật / Real Name</span>
+                <span className="text-white font-medium text-sm md:text-base">Nguyễn Việt Anh</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest block mb-0.5 font-mono">Ngày sinh / Date of Birth</span>
+                <span className="text-white font-medium text-sm md:text-base">24/04/1998</span>
+              </div>
+            </div>
           </div>
 
           {/* Interactive Genres System */}
