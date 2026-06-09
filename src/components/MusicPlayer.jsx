@@ -295,13 +295,6 @@ export default function MusicPlayer() {
           <div className="w-16 h-[2px] bg-gradient-to-r from-neon-orange to-neon-cyan mx-auto" />
         </div>
 
-        {/* Spotify Logo Header */}
-        <div className="flex flex-col items-center justify-center mb-10 md:mb-14">
-          <div className="flex items-center gap-2.5 text-white/30 hover:text-white/50 transition-colors duration-300">
-            <SpotifyIcon size={24} className="fill-current" />
-            <span className="font-display font-black text-lg tracking-widest uppercase">Spotify</span>
-          </div>
-        </div>
 
         {/* 3D Coverflow Album Art Slider */}
         <div className="relative h-[340px] md:h-[400px] w-full flex items-center justify-center overflow-hidden mb-12">

@@ -35,8 +35,8 @@ export default function Hero() {
                 VANZI
               </div>
             </div>
-            <p className="text-lg md:text-xl font-light text-gray-300 tracking-wide pt-4 max-w-xl">
-              Crafting Sonic Journeys | Melodic Techno, Tech House & Progressive
+            <p className="text-lg md:text-xl font-light text-gray-300 tracking-wide pt-4 max-w-xl font-sans">
+              Khám phá toàn bộ quang phổ của âm nhạc điện tử | Rực rỡ, giàu cảm xúc và không ngừng biến đổi.
             </p>
           </div>
 
