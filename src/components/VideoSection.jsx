@@ -64,7 +64,7 @@ export default function VideoSection() {
                 LIVE MOMENT
               </span>
               <h3 className="font-display font-black text-xs text-white uppercase tracking-wider">
-                TIGER & HEINEKEN SHOWS
+                TIGER SHOW
               </h3>
             </div>
 
