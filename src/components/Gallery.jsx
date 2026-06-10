@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 
 const IMAGES = [
@@ -64,6 +64,73 @@ const IMAGES = [
   }
 ];
 
+function GalleryItem({ img, idx, openLightbox }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const itemRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      {
+        threshold: 0.05,
+        rootMargin: '0px 0px -60px 0px',
+      }
+    );
+
+    if (itemRef.current) {
+      observer.observe(itemRef.current);
+    }
+
+    return () => {
+      if (itemRef.current) {
+        observer.unobserve(itemRef.current);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={itemRef}
+      onClick={() => openLightbox(idx)}
+      className={`break-inside-avoid relative overflow-hidden border border-white/5 cursor-pointer group bg-[#121212]/30 mb-6 block rounded-xl shadow-lg transition-all duration-1000 ease-out transform ${
+        isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-16 scale-[0.98]'
+      }`}
+    >
+      {/* Image (Full color, natural height) */}
+      <img
+        src={img.src}
+        alt={img.title}
+        className="w-full h-auto object-contain block scale-100 group-hover:scale-[1.02] transition-all duration-500"
+        loading="lazy"
+      />
+
+      {/* Glass overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 z-10">
+        <span className="text-neon-cyan font-mono text-[9px] font-bold tracking-widest uppercase pb-1">
+          {img.subtitle}
+        </span>
+        <h4 className="font-display font-bold text-base text-white leading-tight uppercase">
+          {img.title}
+        </h4>
+      </div>
+
+      {/* Hover Indicator */}
+      <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 hover:scale-110 transition-all duration-300 p-2 bg-black/60 border border-white/10 text-white rounded-lg">
+        <Maximize2 size={12} />
+      </div>
+
+      {/* Glow Accent Borders */}
+      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-cyan/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-orange/40 to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000" />
+    </div>
+  );
+}
+
 export default function Gallery() {
   const [activePhotoIdx, setActivePhotoIdx] = useState(null);
 
@@ -110,38 +177,12 @@ export default function Gallery() {
         {/* Gallery Grid (True Masonry layout to display full frames) */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
           {IMAGES.map((img, idx) => (
-            <div
+            <GalleryItem
               key={img.id}
-              onClick={() => openLightbox(idx)}
-              className="break-inside-avoid relative overflow-hidden border border-white/5 cursor-pointer group shadow-lg bg-[#121212]/30 mb-6 block"
-            >
-              {/* Image (Full color, natural height) */}
-              <img
-                src={img.src}
-                alt={img.title}
-                className="w-full h-auto object-contain block scale-100 group-hover:scale-[1.02] transition-all duration-500"
-                loading="lazy"
-              />
-
-              {/* Glass overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 z-10">
-                <span className="text-neon-cyan font-mono text-[9px] font-bold tracking-widest uppercase pb-1">
-                  {img.subtitle}
-                </span>
-                <h4 className="font-display font-bold text-base text-white leading-tight uppercase">
-                  {img.title}
-                </h4>
-              </div>
-
-              {/* Hover Indicator */}
-              <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 hover:scale-110 transition-all duration-300 p-2 bg-black/60 border border-white/10 text-white rounded-none">
-                <Maximize2 size={12} />
-              </div>
-
-              {/* Glow Accent Borders */}
-              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-cyan/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-              <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neon-orange/40 to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000" />
-            </div>
+              img={img}
+              idx={idx}
+              openLightbox={openLightbox}
+            />
           ))}
         </div>
       </div>
